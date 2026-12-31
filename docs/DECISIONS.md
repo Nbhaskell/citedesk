@@ -1257,3 +1257,10 @@ This is a development fix, measured on the wording that showed the problem. It i
 **Not used** (nothing in the app needs it): the bottom action bar, the upload drop zone, summary tiles at the top of a board, the read-only input.
 
 **Finding for the shared system.** `--cite-input-border` on `--cite-canvas` is 2.92:1 in the light theme, under the 3:1 for a control boundary. Citedesk controls have a Surface fill, where the border is 3.2:1, so the test checks the border against Surface only. The value is to be changed in Citebrief, not in the copy. Citebrief v1.1.1 (its D-036) changes the light value to #858b94: 3.12:1 on Canvas, 3.43:1 on Surface. The copies here are v1.1.1.
+
+### D-119. Packages with security advisories updated (2026-12-30)
+Open Dependabot alerts covered `vite` (critical, a development server that is open to the network), `cross-spawn` and `minimatch`. All three are development tools. Now `vite` 8.3.7, `cross-spawn` 7.1.2 and `typescript-eslint` 8.76.0, which brings `minimatch` 11. The transitive packages `js-yaml`, `parse5` and `semver` moved to fixed releases with `npm audit fix`.
+
+Dependabot does not read the `.lock` files, so two Python pins had advisories and no alert: `opentelemetry-api` 1.45.1 (runtime) is now 1.45.2, and `filelock` 4.2.4 (development) is now 4.3.3.
+
+Checked: `npm audit` 0, `pip-audit` clean on both lock files, a new virtual environment installs with `pip check` clean, 2781 Python tests, 400 web tests, and lint, format, types, API types and build pass. Run `pip-audit` by hand from time to time, because the alerts do not cover these files.
